@@ -7,8 +7,7 @@ title: Library
 # Library
 
 External signals the company consumes — articles, reports, talks, transcripts,
-conversations. Each item's full raw content lives in its own file body, so the
-vault is self-contained: no external fetch is needed to read what an item said.
+conversations. Each item's full raw content lives in its own file body.
 
 **Synthesis lives in [[library/wiki|Library Wiki]]** — read it when researching a
 topic that might be covered or when an item is referenced by name. Patterns,

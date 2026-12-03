@@ -18,8 +18,7 @@ knowledge).
 
 Company and contact files use the `<name>-crm.md` suffix. This module is
 Bases-indexed: the `pipeline.base` embedded below renders a live stage/grade
-table over every `crm`-tagged file, so the companies and contacts stay
-discoverable without a hand-maintained wikilink list. See the CRM schemas in the
+table over every `crm`-tagged file. See the CRM schemas in the
 OS spec (the hq plugin's `docs/vault-design.md`).
 
 ![[pipeline.base]]

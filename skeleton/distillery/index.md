@@ -8,8 +8,7 @@ title: Distillery
 
 The content pipeline. Compiles company `knowledge/` (context) and `library/`
 signals (raw material) into publishable content across channels. It is an
-output layer — it has no intake of its own; both inputs already live elsewhere
-in the vault.
+output layer with no intake of its own.
 
 ```
 knowledge/  (company context) ─┐
