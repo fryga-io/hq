@@ -11,7 +11,7 @@ It does **not** restate the always-on vault discipline (index hygiene, editing-s
 
 ## Working file first, log second
 
-A decision is done when the file agents work from for that task says it — a command or skill prompt, a `knowledge/` canon, an `operations/` runbook, an initiative. Edit that file first: the rule as a plain sentence, written general, with one clause of reason if the agent needs it to apply the rule. Then write the log entry in the same commit, and name the entry in the commit message so `git log -S` on the rule's line leads to it.
+A decision is done when the file agents work from for that task says it — a command or skill prompt, a `knowledge/` canon, an `operations/` runbook, an initiative. Edit that file first: the rule as a plain sentence, written general, without its reason. Then write the log entry in the same commit, and name the entry in the commit message so `git log -S` on the rule's line leads to it.
 
 A log entry without the working-file edit is the failure this order exists to prevent: the next agent works from the file, never sees the decision, and the decision is lost or — worse — someone reads the log as the rule.
 
@@ -83,5 +83,5 @@ A new entry must appear in `log/index.md` (**per using-hq** → *End of work*). 
 ## Related
 
 - **`using-hq`** — the always-on discipline this skill sits on: *`log/` is history, not state*, index hygiene, editing-scope.
-- **`docs/vault-design.md`** → *Log Entry* (frontmatter, decision body, naming), *Signing dated entries*, *Current state with rationale*, and `log/weekly/` (output-only).
+- **`docs/vault-design.md`** → *Log Entry* (frontmatter, decision body, naming), *Signing dated entries*, *Current state only*, and `log/weekly/` (output-only).
 - **`validate-vault`** — the structural check (indexes current, wikilinks resolve, nothing links into history) this skill keeps green.

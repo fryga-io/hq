@@ -95,7 +95,7 @@ modules (`working-people`, `working-companies`).
 | Restating canon content in a note instead of citing it | Two sources of truth drift apart — the exact intra-knowledge drift `/dream` is built to detect. Cite `[[<company>-canon]]`. |
 | Rewriting canon claims nobody asked you to touch | Canon is load-bearing source-of-truth prose; silent edits are silent claim changes. Park them (per using-hq → *Editing*). |
 | Merging notes but leaving inbound `[[<absorbed-slug>]]` links dangling | `obsidian backlinks` enumerates them — repoint each before deleting → else Test 3 FAIL. |
-| Stacking a dated "Updated / merged-from" section into a knowledge file | Knowledge is current-state-with-rationale; git carries history (per using-hq). |
+| Stacking a dated "Updated / merged-from" section into a knowledge file | Knowledge is current-state-only; git carries history (per using-hq). |
 | Re-listing a subfolder's files in the top-level index | A subfolder with its own index is self-contained; the parent points at the sub-index only. |
 
 ## Related

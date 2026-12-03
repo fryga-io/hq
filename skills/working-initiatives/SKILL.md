@@ -42,7 +42,7 @@ surfaces a status change touches*). Anything not declared a bucket is finite.
 ## Working the to-dos — the everyday move
 
 `## To-dos` are plain markdown in the initiative body; operating them is plain
-markdown editing under current-state-with-rationale (`using-hq`):
+markdown editing under current-state-only (`using-hq`):
 
 - **Add work** as a `- [ ]` item under the right `### list` (or directly under
   `## To-dos` when there is a single list). Open a new `### named list` when a
@@ -101,9 +101,9 @@ vault's `CLAUDE.md` calls for it.
 
 ## Move a status
 
-1. Rewrite the body to the new current state with rationale (per `using-hq`) — a
-   `completed` initiative reads as done and why; an `abandoned` one as dropped and
-   why.
+1. Rewrite the body to the new current state (per `using-hq`) — a `completed`
+   initiative reads as done; an `abandoned` one as dropped. Why goes into the log
+   entry.
 2. Set `status:` in frontmatter to the new enum.
 3. Update the Status column in `initiatives/index.md`.
 4. Add or remove the README "What's Active" line per the active-only rule above.
@@ -167,7 +167,7 @@ line, and archive or delete the emptied file.
 | Leaving a completed/paused/abandoned initiative in README "What's Active" | The list is active-only → Test 6 FAIL. Removing it is part of the status move, not a later cleanup. |
 | Updating frontmatter `status:` but not the index Status column (or vice versa) | The two surfaces disagree → Test 4 FAIL. Move both in the same edit. |
 | Grepping the vault to "fix" inbound links after an archive move | Bare `[[<slug>]]` still resolves on basename (Test 3). There is nothing to repair — a move is not a rename. |
-| Appending a dated "Completed:" / "Update:" section instead of rewriting the body | Current-state-with-rationale, per `using-hq`; git holds the history. |
+| Appending a dated "Completed:" / "Update:" section instead of rewriting the body | Current-state-only, per `using-hq`; git holds the history. |
 | Labelling a dropped effort `completed` to look tidy | `completed` = goal reached, `abandoned` = effort dropped. Record the real outcome. |
 | Inventing a status enum for a to-do item (`doing`, `blocked`) | An item is `- [ ]` or `- [x]`; any extra state goes in the item's own prose or notes block. |
 | Copying a knowledge/library doc into `## Docs` | Docs is a curated list of `[[wikilinks]]`; the document stays in its home module. |
@@ -176,8 +176,8 @@ line, and archive or delete the emptied file.
 
 ## Related
 
-- **`using-hq`** — the always-on discipline this skill sits on: current-state-with-
-  rationale rewrites, index maintenance, the before-commit checklist, wikilink
+- **`using-hq`** — the always-on discipline this skill sits on: current-state-only
+  rewrites, index maintenance, the before-commit checklist, wikilink
   resolution. Don't re-derive any of it here.
 - **`docs/vault-design.md`** → *Initiative* (frontmatter, the status enum, the
   required `## Goal` plus the standard `## To-dos` / `## Docs` sections, and the

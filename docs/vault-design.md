@@ -168,11 +168,12 @@ role, not a single instance.
    index update. Indexes don't rot.
 6. **Two interfaces, same data.** People see dashboards via Obsidian Bases; the
    agent greps frontmatter. Same files underneath.
-7. **Files describe current state with rationale; history lives in git.** When
-   something changes, rewrite the body so it reflects the new truth and the
-   reasoning that supports it. Do not append "Updates" / "Changelog" sections
-   that preserve prior framings — that produces incoherent documents. The
-   exception is `log/` (point-in-time records), which is inherently dated.
+7. **Files describe current state only; history and reasons live in git and
+   `log/`.** When something changes, rewrite the body so it reflects the new
+   truth, without the reasoning, earlier versions, or who decided. Do not append
+   "Updates" / "Changelog" sections. A person appears in their own words and the
+   artifacts they approved, never in an agent's portrait or paraphrase of them.
+   The exception is `log/` (point-in-time records), which is inherently dated.
 8. **The vault is the truth; everything else takes from it.** External repos (a
    site, a blog, a tool) implement what the vault states. Artifacts are authored
    and decided in the vault first and flow outward; when an external artifact
@@ -314,8 +315,8 @@ test for what belongs here: a file is knowledge if it changes because we
 runbook, a process checklist — it belongs in a function directory, not here.
 This directory is for the thinking, not the doing.
 
-Files describe current state with rationale; when something changes, rewrite the
-body and let git carry the history.
+Files describe current state only; when something changes, rewrite the body and
+let git and `log/` carry the history and the reasons.
 
 Knowledge starts flat — one file per topic — and may still grow **one level of
 subfolders** when a sub-scope earns it (spec → *Subfolders*). The two entity
@@ -784,16 +785,17 @@ dated lines: `2026-06-05 (RV): decided X`. The `initials` come from the operator
 `people/` note. Git is the source of truth for authorship; initials add
 Obsidian-readable attribution. Knowledge and initiative files do not use dated
 entries, and a rule in a working file carries no author or date — those go into
-the log entry (see "Current state with rationale" below).
+the log entry (see "Current state only" below).
 
-### Current state with rationale (not audit trail)
+### Current state only (not audit trail)
 
-Knowledge and initiative files describe what is true now and the reasoning that
-supports it. When something changes, rewrite the body — do not stack dated
-"Updates" or "Changelog" sections inside the file. Git diff, log, and blame
-carry the history; commit messages name what changed and why. This rule does not
-apply to `log/`: its entries are never rewritten, and a new entry records why the
-working file changed.
+Knowledge and initiative files describe what is true now: not why, not how it got
+there, not who decided. When something changes, rewrite the body; do not stack
+dated "Updates" or "Changelog" sections inside the file. An agent's summary does
+not sit beside its source, and a person is recorded in their own words, never in
+an agent's paraphrase. Git diff, log, and blame carry the history; commit messages
+name what changed. This rule does not apply to `log/`: its entries are never
+rewritten, and a new entry records why the working file changed.
 
 ## Library module
 
@@ -973,8 +975,8 @@ subfolder's `index.md`.
 1. **Relationships are wikilinks by default.** A connection between notes lives as
    a `[[wikilink]]` in prose, where the agent reads it. Promote it to a frontmatter
    property only when a Bases dashboard must query or roll up on it.
-2. **Work links to its rationale.** An initiative links to the knowledge/canon that
-   motivates it, so "why are we doing this" is one hop away.
+2. **Work links to its knowledge.** An initiative links to the knowledge/canon it
+   works from.
 3. **Knowledge cross-references** go in body text, not frontmatter.
 4. **Nothing links into history.** Working files never wikilink into `log/` or a
    `vault.history` folder; a log entry links out to the working file its decision
@@ -988,9 +990,9 @@ subfolder's `index.md`.
 ### Knowledge updates (rewrite the body)
 
 When a decision is made, a direction changes, or something is learned, rewrite
-the relevant knowledge or initiative file so the body reflects the new truth and
-the reasoning that supports it. Capture the WHY in the body prose, not in a dated
-appendix. Commit messages explain what changed.
+the relevant knowledge or initiative file so the body reflects the new truth.
+The WHY goes into the log entry, not the body. Commit messages explain what
+changed.
 For a decision, the log entry recording why it was made and what was rejected
 follows in the same commit (see `log/`).
 

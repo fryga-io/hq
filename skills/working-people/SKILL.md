@@ -106,7 +106,8 @@ exception in `using-hq`).
 | Forcing a `company:` value for someone not on one of your own companies | Leave it empty (or absent); name the org in the body, and link its node there if one exists. |
 | Filing a live prospect under `people/` | A person in a pipeline is a CRM Contact (`tags: [crm, contact]`, `pipeline:`); the boundary is pipeline membership, not importance. |
 | Tagging a person node `[knowledge]` | A person registry node is `[person]`. |
-| Appending a dated "now at NewCo" note on an affiliation change | Person files are current-state-with-rationale; rewrite the body — git carries history (per `using-hq`). |
+| Appending a dated "now at NewCo" note on an affiliation change | Person files are current-state-only; rewrite the body — git carries history (per `using-hq`). |
+| Writing an agent's portrait of a person (who they are, how they work, what holds them back), or paraphrasing them as their own words | A person is recorded in their own words and the artifacts they approved (per `using-hq`). |
 | Rewriting the body but skipping `obsidian backlinks` | Other files referencing the old affiliation go stale; backlinks are how you catch them. |
 
 ## Related

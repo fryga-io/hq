@@ -61,13 +61,25 @@ is true now. The same holds for every folder listed under `vault.history`.
   it.
 - **An artifact carries exactly what was asked for.** A finding outside that scope
   goes to the parked list, never into the file as a section, heading, or aside.
-- **Current state with rationale.** Rewrite the body to the new truth and why; no
-  "Update" / "Changelog" / dated sections. Git is the history. `log/` entries are
-  the exception: never rewritten, a new entry records the change.
+- **Current state only.** A working file says what is true now: no why, no who
+  decided or when, no earlier versions, no "was X, now Y", no "Update" /
+  "Changelog" / dated sections. Rewrite the body to the new truth. Git and `log/`
+  carry the history and the reasons. `log/` entries are the exception: never
+  rewritten, a new entry records the change.
+- **The newest correction replaces the old text.** When the operator corrects
+  something, rewrite it where the old version stands; the old version does not
+  stay beside the new one.
+- **People in their own words.** What a person wrote, said, or approved is the
+  record of them; what an agent inferred about them is not. Quote them verbatim
+  and never present an agent's paraphrase as their words. Don't write portraits of
+  a person (who they are, how they work, what holds them back); keep their own
+  words and the artifacts they approved.
+- **No summary beside its source.** When the source is in the vault, an agent's
+  summary of it does not sit next to it. Raw material that no current work uses
+  goes to `log/`.
 - **Writing a rule.** Files agents read as instructions state the rule generally,
-  as a plain sentence, with one clause on where it comes from: no ticket numbers,
-  counterparties, tallies, attribution or dates. Who said it, when, and why goes
-  into the log entry.
+  as a plain sentence: no reason, no ticket numbers, counterparties, tallies,
+  attribution or dates. Who said it, when, and why goes into the log entry.
 - Every file the agent names, vault notes and exports alike, is
   lowercase-kebab-case with dates as `YYYY-MM-DD`.
 - Read your diff before saying done.
