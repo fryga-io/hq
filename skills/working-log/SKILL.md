@@ -29,7 +29,7 @@ An entry holds what the working file cannot carry: the reasoning, the alternativ
 
 An entry **never describes how the system works**: no commands, file paths, flags, step numbers, configuration, no "state as of" sections, no instructions or to-dos. That description goes stale within days, and an agent that opens the entry reads it as a rule. What the system does lives in the working file; what was done in one change lives in the commit message.
 
-Links run one way: an entry links to the working file where its decision lives. Nothing outside `log/` links in (**per using-hq**).
+Links run one way: an entry links to the working file where its decision lives. No working file links in (**per using-hq**).
 
 ## Pick the type, then shape the body to it
 

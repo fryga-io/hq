@@ -49,8 +49,8 @@ is true now. The same holds for every folder listed under `vault.history`.
 - Neither `log/` nor `log/index.md` is read at startup. The log is read only when
   looking for why something is so. Answer as dated history, then state the current
   rule from its working file.
-- Nothing outside `log/` links into it; the README map's link to `log/index` is
-  the one exception.
+- No working file links into it; the README map's link to `log/index` is the one
+  exception.
 - A transcript or other raw material handed over goes into `log/` at once, before
   you answer anything about it → `working-log`.
 
