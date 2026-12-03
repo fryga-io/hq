@@ -58,7 +58,8 @@ Raw material that no current work uses moves to `log/` as a dated entry (per
 - **A quote used as a reason** goes with the reason.
 - **An instruction keeps what it tells an agent to do.** From a rule, only its
   reason, attribution and the dates of the rule itself go; a step that tells an
-  agent to write a date or a name stays.
+  agent to write a date or a name stays, and so do the dates and names such a
+  step already wrote.
 - **A quote that differs from its source** is restored to the source wording when
   the source is written or approved text; when the source is a transcript with
   recognition errors, or is not in the vault, the quotation marks go.
