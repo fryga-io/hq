@@ -70,7 +70,8 @@ is true now. The same holds for every folder listed under `vault.history`.
   decided or when, no earlier versions, no "was X, now Y", no "Update" /
   "Changelog" / dated sections. Rewrite the body to the new truth. Git and `log/`
   carry the history and the reasons; a `log/` entry is never rewritten, a new
-  entry records the change.
+  entry records the change (turning a dead link in it into plain text is not a
+  rewrite).
 - **The newest correction replaces the old text.** When the operator corrects
   something, rewrite it where the old version stands; the old version does not
   stay beside the new one.

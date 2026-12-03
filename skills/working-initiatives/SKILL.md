@@ -102,11 +102,11 @@ vault's `CLAUDE.md` calls for it.
 ## Move a status
 
 1. Rewrite the body to the new current state (per `using-hq`) — a `completed`
-   initiative reads as done; an `abandoned` one as dropped. Why goes into the log
-   entry.
+   initiative reads as done; an `abandoned` one as dropped.
 2. Set `status:` in frontmatter to the new enum.
 3. Update the Status column in `initiatives/index.md`.
 4. Add or remove the README "What's Active" line per the active-only rule above.
+5. Write a `decision` log entry with why, per `working-log`, in the same commit.
 
 `paused` keeps the file in place and stays out of README; `completed` and
 `abandoned` usually also earn an **archive move** (below). Distinguish the two:
@@ -125,8 +125,7 @@ file into an `archive/` subfolder to keep `initiatives/` scannable:
 2. Move `initiatives/<slug>.md` → `initiatives/archive/<slug>.md`. The slug and
    body are unchanged.
 3. In `initiatives/index.md`, move its row out of the live table into the
-   **Archived** line, noting outcome + date (e.g. `[[archive/<slug>]] — shipped,
-   archived <date>`).
+   **Archived** line, noting the outcome (e.g. `[[archive/<slug>]] — shipped`).
 4. Confirm it is **not** in README "What's Active" (a concluded initiative already
    left that list when its status changed).
 

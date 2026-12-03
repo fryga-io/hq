@@ -57,8 +57,8 @@ The boundary is **pipeline membership**, not importance. A person you are active
 selling to is a CRM Contact (it carries `pipeline:` and a dated `## Interactions`
 history); everyone else is a person node. The full CRM Contact schema is
 `docs/vault-design.md` → *CRM Contact*; advancing a contact is `working-crm`, not
-this skill. A person can legitimately have **both** files — a person node for who
-they are, a CRM contact for the deal in flight — linked to each other.
+this skill. A person can legitimately have **both** files — a person node for how
+they relate to the company, a CRM contact for the deal in flight — linked to each other.
 
 ## Add a person node
 
