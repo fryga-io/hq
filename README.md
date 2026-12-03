@@ -26,9 +26,7 @@ Code:
 
 then restart Claude Code.
 
-Upgrading an existing vault: a release that changes how vault files are written
-ships a migration task in `docs/migrations/`; run it once from a session in the
-vault.
+Upgrading an existing vault: see [UPGRADING.md](UPGRADING.md).
 
 (Hacking on the plugin itself? The repo ships a dev marketplace — add your local
 checkout with `/plugin marketplace add ./` and install `hq@hq-dev`.)

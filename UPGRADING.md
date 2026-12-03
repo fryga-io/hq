@@ -1,4 +1,10 @@
-# Migration 0.4.0: current state only
+# Upgrading an existing vault
+
+A release that changes how vault files are written has a section here: a task
+for an agent, run once from a session opened in the vault. Releases not listed
+need nothing beyond updating the plugin.
+
+## 0.4.0: current state only
 
 hq 0.4.0 replaces "current state with rationale" with **current state only**
 (`using-hq` → *Editing*; `docs/vault-design.md` → *Current state only*). A vault
@@ -7,16 +13,16 @@ files. This task cleans a vault once, by the rules below, without asking the
 operator anything; the operator reviews the branch before merging it. New writes
 follow the rule on their own.
 
-Run it from a session opened in the vault: *"Run the hq 0.4.0 migration from the
-plugin's `docs/migrations/0.4.0-current-state-only.md`."*
+Run it once from a session opened in the vault: *"Run the hq 0.4.0 upgrade from
+`UPGRADING.md` in the hq repo."*
 
-## Scope
+### Scope
 
 Working files, as `using-hq` → *Editing* defines them, with what it keeps inside
 them. Everything outside working files stays as it is; only dead links in it are
 fixed (Steps → *Links*).
 
-## What leaves a working file
+### What leaves a working file
 
 1. **History.** Earlier versions, "was X, now Y", "supersedes", abandoned
    directions, "as of" / "since" date stamps, "Update" / "Changelog" sections.
@@ -34,7 +40,7 @@ fixed (Steps → *Links*).
 6. **Done to-dos** that `working-initiatives` prunes: stale checked items and
    finished lists.
 
-## What stays
+### What stays
 
 - Current facts, rules, operational pointers, live to-dos.
 - People's own words, verbatim, and the artifacts they approved.
@@ -45,7 +51,7 @@ fixed (Steps → *Links*).
 Raw material that no current work uses moves to `log/` as a dated entry (per
 `working-log`) instead of being deleted.
 
-## How the migration settles a case
+### How the migration settles a case
 
 - **Cut strictly.** Under a topic, only the facts, the rule and verbatim quotes
   remain; an agent's paraphrase goes.
@@ -63,7 +69,7 @@ Raw material that no current work uses moves to `log/` as a dated entry (per
 - **Statuses, facts and business calls** are not the migration's: it changes no
   status, archives nothing, and updates no fact.
 
-## Steps
+### Steps
 
 1. **Branch.** Work in a git worktree on its own branch; the operator may be
    working on the main checkout at the same time.
