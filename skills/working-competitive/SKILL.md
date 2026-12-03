@@ -72,9 +72,9 @@ After updating the fact, **reconsider the grade:**
 - Re-read **Threat reasoning** against the new fact. Does the stored rationale
   still hold?
 - If the grade changes, move the profile under the new tier heading **in every
-  file it appears in**, and rewrite the reasoning to say why.
-- If the grade holds, leave a one-line note in the reasoning so the next reader
-  knows the move was considered, not missed.
+  file it appears in**, and rewrite the reasoning to the new grade.
+- If the grade holds, rewrite the reasoning only where it no longer matches the
+  current facts.
 
 Recording the fact while leaving the competitor under its old tier is the most
 common silent error — the module looks updated but the threat map is wrong.

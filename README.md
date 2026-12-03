@@ -26,6 +26,8 @@ Code:
 
 then restart Claude Code.
 
+Upgrading an existing vault: see [UPGRADING.md](UPGRADING.md).
+
 (Hacking on the plugin itself? The repo ships a dev marketplace — add your local
 checkout with `/plugin marketplace add ./` and install `hq@hq-dev`.)
 

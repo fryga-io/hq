@@ -168,11 +168,9 @@ role, not a single instance.
    index update. Indexes don't rot.
 6. **Two interfaces, same data.** People see dashboards via Obsidian Bases; the
    agent greps frontmatter. Same files underneath.
-7. **Files describe current state with rationale; history lives in git.** When
-   something changes, rewrite the body so it reflects the new truth and the
-   reasoning that supports it. Do not append "Updates" / "Changelog" sections
-   that preserve prior framings — that produces incoherent documents. The
-   exception is `log/` (point-in-time records), which is inherently dated.
+7. **Files describe current state only; history and reasons live in git and
+   `log/`.** The rule and its exceptions are in `using-hq` → *Editing*; see
+   "Current state only" below.
 8. **The vault is the truth; everything else takes from it.** External repos (a
    site, a blog, a tool) implement what the vault states. Artifacts are authored
    and decided in the vault first and flow outward; when an external artifact
@@ -314,8 +312,7 @@ test for what belongs here: a file is knowledge if it changes because we
 runbook, a process checklist — it belongs in a function directory, not here.
 This directory is for the thinking, not the doing.
 
-Files describe current state with rationale; when something changes, rewrite the
-body and let git carry the history.
+Files describe current state only (`using-hq` → *Editing*).
 
 Knowledge starts flat — one file per topic — and may still grow **one level of
 subfolders** when a sub-scope earns it (spec → *Subfolders*). The two entity
@@ -328,7 +325,9 @@ Entity registry: a node for **any person** the vault refers to — not only your
 team, but collaborators, partners, advisors, prospects, the founder a strategy note
 name-drops. The registry logs whoever gets mentioned; curated subsets (your team,
 your orbit) are groupings inside its `index.md`, not its boundary. One flat file
-per person, `tags: [person]`, free-prose synthesis, no mandated sections. A person
+per person, `tags: [person]`, free prose, no mandated sections: how they relate
+to the company, their own words, links to what they approved (`using-hq` →
+*People in their own words*). A person
 actively worked through a sales pipeline is instead a **CRM Contact**
 (`crm/contacts/`) — the boundary is pipeline membership, not importance.
 
@@ -354,8 +353,8 @@ now. Entries are not rewritten when reality changes — the working file is
 rewritten and a new entry records the change and why.
 
 Links run one way: an entry links to the working file where its decision lives,
-and no file outside `log/` links into it (the README map's `[[log/index]]` is the
-one exception). The same holds for any folder listed under `vault.history`.
+and no working file (`using-hq` → *Editing*) links into it (the README map's
+`[[log/index]]` is the one exception). The same holds for any folder listed under `vault.history`.
 
 ### `library/` (optional module)
 
@@ -784,16 +783,13 @@ dated lines: `2026-06-05 (RV): decided X`. The `initials` come from the operator
 `people/` note. Git is the source of truth for authorship; initials add
 Obsidian-readable attribution. Knowledge and initiative files do not use dated
 entries, and a rule in a working file carries no author or date — those go into
-the log entry (see "Current state with rationale" below).
+the log entry (see "Current state only" below).
 
-### Current state with rationale (not audit trail)
+### Current state only (not audit trail)
 
-Knowledge and initiative files describe what is true now and the reasoning that
-supports it. When something changes, rewrite the body — do not stack dated
-"Updates" or "Changelog" sections inside the file. Git diff, log, and blame
-carry the history; commit messages name what changed and why. This rule does not
-apply to `log/`: its entries are never rewritten, and a new entry records why the
-working file changed.
+Working files describe what is true now. The rule, what counts as a working file,
+and its companions are stated once, in `using-hq` → *Editing*. Git diff, log, and blame carry the history; commit
+messages name what changed; a `log/` entry records why a working file changed.
 
 ## Library module
 
@@ -973,8 +969,8 @@ subfolder's `index.md`.
 1. **Relationships are wikilinks by default.** A connection between notes lives as
    a `[[wikilink]]` in prose, where the agent reads it. Promote it to a frontmatter
    property only when a Bases dashboard must query or roll up on it.
-2. **Work links to its rationale.** An initiative links to the knowledge/canon that
-   motivates it, so "why are we doing this" is one hop away.
+2. **Work links to its knowledge.** An initiative links to the knowledge/canon it
+   works from.
 3. **Knowledge cross-references** go in body text, not frontmatter.
 4. **Nothing links into history.** Working files never wikilink into `log/` or a
    `vault.history` folder; a log entry links out to the working file its decision
@@ -988,9 +984,8 @@ subfolder's `index.md`.
 ### Knowledge updates (rewrite the body)
 
 When a decision is made, a direction changes, or something is learned, rewrite
-the relevant knowledge or initiative file so the body reflects the new truth and
-the reasoning that supports it. Capture the WHY in the body prose, not in a dated
-appendix. Commit messages explain what changed.
+the relevant knowledge or initiative file so the body reflects the new truth
+(`using-hq` → *Editing*). Commit messages explain what changed.
 For a decision, the log entry recording why it was made and what was rejected
 follows in the same commit (see `log/`).
 

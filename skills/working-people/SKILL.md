@@ -15,8 +15,8 @@ A person file is **free prose** under the Person schema — `tags: [person]`, a
 `title`, `topics`, `created`, then a body that does the work. A **team member's**
 node also carries `handle` and `initials` (the identity behind an `owner:` value)
 and, in a multi-company vault, an optional `company`. There are **no mandated
-profile sections**: write the synthesis the person
-warrants, and close with an `## In HQ` list of wikilinks to the company /
+profile sections**: write how they relate to the
+company, their own words where the vault has them, and close with an `## In HQ` list of wikilinks to the company /
 initiative / library nodes they touch. The schema is in `docs/vault-design.md` →
 *Person*; the registry rule is the *`people/`* section. This skill is only the
 moves the spec and `using-hq` don't make obvious — everything else is **per
@@ -57,8 +57,8 @@ The boundary is **pipeline membership**, not importance. A person you are active
 selling to is a CRM Contact (it carries `pipeline:` and a dated `## Interactions`
 history); everyone else is a person node. The full CRM Contact schema is
 `docs/vault-design.md` → *CRM Contact*; advancing a contact is `working-crm`, not
-this skill. A person can legitimately have **both** files — a person node for who
-they are, a CRM contact for the deal in flight — linked to each other.
+this skill. A person can legitimately have **both** files — a person node for how
+they relate to the company, a CRM contact for the deal in flight — linked to each other.
 
 ## Add a person node
 
@@ -67,8 +67,8 @@ they are, a CRM contact for the deal in flight — linked to each other.
    `company:` **only if** the person is on one of your own companies; otherwise
    leave it empty. In a single-company vault there is no `company:` field. Give a
    **team member** their `handle` and `initials`.
-2. Write a short prose synthesis — who they are, how they relate to the company —
-   then an `## In HQ` wikilink list to the nodes they touch.
+2. Write how they relate to the company, with their own words where the vault has
+   them, then an `## In HQ` wikilink list to the nodes they touch.
 3. **Put the org in the body.** Name their organization in prose; `[[link]]` it to
    its `companies/` node if one exists (create that node, via `working-companies`,
    if the org warrants a registry entry). An org without a node stays plain prose —
@@ -106,7 +106,8 @@ exception in `using-hq`).
 | Forcing a `company:` value for someone not on one of your own companies | Leave it empty (or absent); name the org in the body, and link its node there if one exists. |
 | Filing a live prospect under `people/` | A person in a pipeline is a CRM Contact (`tags: [crm, contact]`, `pipeline:`); the boundary is pipeline membership, not importance. |
 | Tagging a person node `[knowledge]` | A person registry node is `[person]`. |
-| Appending a dated "now at NewCo" note on an affiliation change | Person files are current-state-with-rationale; rewrite the body — git carries history (per `using-hq`). |
+| Appending a dated "now at NewCo" note on an affiliation change | Person files are current-state-only; rewrite the body — git carries history (per `using-hq`). |
+| Writing an agent's portrait of a person, or paraphrasing them as their own words | Per `using-hq` → *People in their own words*. |
 | Rewriting the body but skipping `obsidian backlinks` | Other files referencing the old affiliation go stale; backlinks are how you catch them. |
 
 ## Related

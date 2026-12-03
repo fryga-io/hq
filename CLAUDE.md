@@ -32,6 +32,8 @@ what makes rules go stale.
   (read from the vault's `hq.config.yml`), never hardcoded.
 - **The vault skeleton** `/hq-init` scaffolds → `skeleton/` (content-free).
 - **Session-start injection / self-scoping** → `hooks/`.
+- **A change to how vault files are written** → also an upgrade task for existing
+  vaults, as a section in `UPGRADING.md`.
 
 ## Repo layout
 
@@ -43,6 +45,8 @@ what makes rules go stale.
   only inside an hq vault (detected by walking up for `hq.config.yml`).
 - `skeleton/` — the content-free vault skeleton `/hq-init` copies.
 - `docs/vault-design.md` — the schema spec.
+- `UPGRADING.md` — upgrade tasks for existing vaults, one section per release that
+  needs one; not part of what a vault session loads.
 
 ## Before committing
 

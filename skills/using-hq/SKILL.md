@@ -49,8 +49,8 @@ is true now. The same holds for every folder listed under `vault.history`.
 - Neither `log/` nor `log/index.md` is read at startup. The log is read only when
   looking for why something is so. Answer as dated history, then state the current
   rule from its working file.
-- Nothing outside `log/` links into it; the README map's link to `log/index` is
-  the one exception.
+- No working file links into it; the README map's link to `log/index` is the one
+  exception.
 - A transcript or other raw material handed over goes into `log/` at once, before
   you answer anything about it → `working-log`.
 
@@ -61,13 +61,33 @@ is true now. The same holds for every folder listed under `vault.history`.
   it.
 - **An artifact carries exactly what was asked for.** A finding outside that scope
   goes to the parked list, never into the file as a section, heading, or aside.
-- **Current state with rationale.** Rewrite the body to the new truth and why; no
-  "Update" / "Changelog" / dated sections. Git is the history. `log/` entries are
-  the exception: never rewritten, a new entry records the change.
+- **Working files** are everything outside `log/`, the `vault.history` folders,
+  any `archive/` folder, `library/`, report series (`operations/<topic>-reports/`),
+  the output-only `dream/`, and published pieces (content with a published
+  status). The next four rules govern working files. Inside them, a CRM
+  prospect's dated `## Interactions` stays, and an assessment that is the subject
+  of a file (a prospect's fit and its grade rationale, a competitor's threat) is
+  current state, its reasoning included.
+- **Current state only.** A working file says what is true now: no why, no who
+  decided or when, no earlier versions, no "was X, now Y", no "Update" /
+  "Changelog" / dated sections. Rewrite the body to the new truth. Git and `log/`
+  carry the history and the reasons; a `log/` entry is never rewritten, a new
+  entry records the change (turning a dead link in it into plain text is not a
+  rewrite).
+- **The newest correction replaces the old text.** When the operator corrects
+  something, rewrite it where the old version stands; the old version does not
+  stay beside the new one.
+- **People in their own words.** What a person wrote, said, or approved is the
+  record of them; what an agent inferred about them is not. Quote them verbatim
+  and never present an agent's paraphrase as their words. Don't write portraits of
+  a person (who they are, how they work, what holds them back); keep their own
+  words and the artifacts they approved.
+- **No summary beside its source.** In a working file, an agent's summary of a
+  source that is in the vault does not sit next to it. Raw material in a working
+  file that no current work uses goes to `log/`.
 - **Writing a rule.** Files agents read as instructions state the rule generally,
-  as a plain sentence, with one clause on where it comes from: no ticket numbers,
-  counterparties, tallies, attribution or dates. Who said it, when, and why goes
-  into the log entry.
+  as a plain sentence: no reason, no ticket numbers, counterparties, tallies,
+  attribution or dates. Who said it, when, and why goes into the log entry.
 - Every file the agent names, vault notes and exports alike, is
   lowercase-kebab-case with dates as `YYYY-MM-DD`.
 - Read your diff before saying done.
