@@ -169,11 +169,8 @@ role, not a single instance.
 6. **Two interfaces, same data.** People see dashboards via Obsidian Bases; the
    agent greps frontmatter. Same files underneath.
 7. **Files describe current state only; history and reasons live in git and
-   `log/`.** When something changes, rewrite the body so it reflects the new
-   truth, without the reasoning, earlier versions, or who decided. Do not append
-   "Updates" / "Changelog" sections. A person appears in their own words and the
-   artifacts they approved, never in an agent's portrait or paraphrase of them.
-   The exception is `log/` (point-in-time records), which is inherently dated.
+   `log/`.** The rule and its exceptions are in `using-hq` → *Editing*; see
+   "Current state only" below.
 8. **The vault is the truth; everything else takes from it.** External repos (a
    site, a blog, a tool) implement what the vault states. Artifacts are authored
    and decided in the vault first and flow outward; when an external artifact
@@ -329,7 +326,9 @@ Entity registry: a node for **any person** the vault refers to — not only your
 team, but collaborators, partners, advisors, prospects, the founder a strategy note
 name-drops. The registry logs whoever gets mentioned; curated subsets (your team,
 your orbit) are groupings inside its `index.md`, not its boundary. One flat file
-per person, `tags: [person]`, free-prose synthesis, no mandated sections. A person
+per person, `tags: [person]`, free prose, no mandated sections: how they relate
+to the company, their own words, links to what they approved (`using-hq` →
+*People in their own words*). A person
 actively worked through a sales pipeline is instead a **CRM Contact**
 (`crm/contacts/`) — the boundary is pipeline membership, not importance.
 
@@ -789,13 +788,11 @@ the log entry (see "Current state only" below).
 
 ### Current state only (not audit trail)
 
-Knowledge and initiative files describe what is true now: not why, not how it got
-there, not who decided. When something changes, rewrite the body; do not stack
-dated "Updates" or "Changelog" sections inside the file. An agent's summary does
-not sit beside its source, and a person is recorded in their own words, never in
-an agent's paraphrase. Git diff, log, and blame carry the history; commit messages
-name what changed. This rule does not apply to `log/`: its entries are never
-rewritten, and a new entry records why the working file changed.
+Working files describe what is true now; the rule, its companions (the newest
+correction replaces, people in their own words, no summary beside its source) and
+its exceptions (`log/`, CRM `## Interactions`, `library/wiki.md`) are stated once,
+in `using-hq` → *Editing*. Git diff, log, and blame carry the history; commit
+messages name what changed; a `log/` entry records why a working file changed.
 
 ## Library module
 

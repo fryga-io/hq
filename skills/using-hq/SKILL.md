@@ -64,8 +64,10 @@ is true now. The same holds for every folder listed under `vault.history`.
 - **Current state only.** A working file says what is true now: no why, no who
   decided or when, no earlier versions, no "was X, now Y", no "Update" /
   "Changelog" / dated sections. Rewrite the body to the new truth. Git and `log/`
-  carry the history and the reasons. `log/` entries are the exception: never
-  rewritten, a new entry records the change.
+  carry the history and the reasons. An assessment that is the subject of a file
+  (a prospect's fit, a competitor's threat) is current state. Exceptions: `log/`
+  entries, never rewritten, a new entry records the change; a CRM prospect's dated
+  `## Interactions`; `library/wiki.md`, the library's synthesis layer.
 - **The newest correction replaces the old text.** When the operator corrects
   something, rewrite it where the old version stands; the old version does not
   stay beside the new one.
