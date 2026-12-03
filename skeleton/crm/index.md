@@ -11,7 +11,7 @@ behind the sales motion (the *how* lives in `sales/`, the *frame* in strategy
 knowledge).
 
 - `companies/` — one file per company, `tags: [crm, company]`. Grade and pipeline
-  stage live in frontmatter; the body grows organically (research, rationale,
+  stage live in frontmatter; the body grows organically (research, grade rationale,
   dated interaction history).
 - `contacts/` — one file per person, `tags: [crm, contact]`, linked back to a
   company via `company: "[[<name>-crm]]"`.

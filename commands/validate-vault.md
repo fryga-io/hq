@@ -308,9 +308,9 @@ targets, compare the sets. No Obsidian CLI required.
 `log/` (and every `vault.history` folder) is history, never current state
 (`docs/vault-design.md` → `log/`). Two checks:
 
-- **No path leads in.** Scan every `.md` file outside the history set — including
-  the root `CLAUDE.md` and hidden folders such as `.claude/` (command and skill
-  prompts) — except the output-only `dream/` folder. Any reference to a file inside
+- **No path leads in.** Scan every working file (`using-hq` → *Editing*) —
+  including the root `CLAUDE.md` and hidden folders such as `.claude/` (command
+  and skill prompts). Any reference to a file inside
   the history set is a FAIL: a wikilink or markdown link that resolves there, or a
   plain path to a specific entry (`log/2026-06-05-slug`, with or without `.md`).
   Report each as `file:line → target`. One exception: the README map may link

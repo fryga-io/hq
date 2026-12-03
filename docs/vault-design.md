@@ -312,8 +312,7 @@ test for what belongs here: a file is knowledge if it changes because we
 runbook, a process checklist — it belongs in a function directory, not here.
 This directory is for the thinking, not the doing.
 
-Files describe current state only; when something changes, rewrite the body and
-let git and `log/` carry the history and the reasons.
+Files describe current state only (`using-hq` → *Editing*).
 
 Knowledge starts flat — one file per topic — and may still grow **one level of
 subfolders** when a sub-scope earns it (spec → *Subfolders*). The two entity
@@ -354,8 +353,8 @@ now. Entries are not rewritten when reality changes — the working file is
 rewritten and a new entry records the change and why.
 
 Links run one way: an entry links to the working file where its decision lives,
-and no file outside `log/` links into it (the README map's `[[log/index]]` is the
-one exception). The same holds for any folder listed under `vault.history`.
+and no working file (`using-hq` → *Editing*) links into it (the README map's
+`[[log/index]]` is the one exception). The same holds for any folder listed under `vault.history`.
 
 ### `library/` (optional module)
 
@@ -985,9 +984,8 @@ subfolder's `index.md`.
 ### Knowledge updates (rewrite the body)
 
 When a decision is made, a direction changes, or something is learned, rewrite
-the relevant knowledge or initiative file so the body reflects the new truth.
-The WHY goes into the log entry, not the body. Commit messages explain what
-changed.
+the relevant knowledge or initiative file so the body reflects the new truth
+(`using-hq` → *Editing*). Commit messages explain what changed.
 For a decision, the log entry recording why it was made and what was rejected
 follows in the same commit (see `log/`).
 
