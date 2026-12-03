@@ -788,10 +788,8 @@ the log entry (see "Current state only" below).
 
 ### Current state only (not audit trail)
 
-Working files describe what is true now; the rule, its companions (the newest
-correction replaces, people in their own words, no summary beside its source) and
-its exceptions (`log/`, CRM `## Interactions`, `library/wiki.md`) are stated once,
-in `using-hq` → *Editing*. Git diff, log, and blame carry the history; commit
+Working files describe what is true now. The rule, what counts as a working file,
+and its companions are stated once, in `using-hq` → *Editing*. Git diff, log, and blame carry the history; commit
 messages name what changed; a `log/` entry records why a working file changed.
 
 ## Library module

@@ -61,13 +61,16 @@ is true now. The same holds for every folder listed under `vault.history`.
   it.
 - **An artifact carries exactly what was asked for.** A finding outside that scope
   goes to the parked list, never into the file as a section, heading, or aside.
+- **Working files** are everything outside `log/`, the `vault.history` folders,
+  `library/`, and published pieces (content with a published status). The next
+  four rules govern working files. Inside them, a CRM prospect's dated
+  `## Interactions` stays, and an assessment that is the subject of a file (a
+  prospect's fit, a competitor's threat) is current state.
 - **Current state only.** A working file says what is true now: no why, no who
   decided or when, no earlier versions, no "was X, now Y", no "Update" /
   "Changelog" / dated sections. Rewrite the body to the new truth. Git and `log/`
-  carry the history and the reasons. An assessment that is the subject of a file
-  (a prospect's fit, a competitor's threat) is current state. Exceptions: `log/`
-  entries, never rewritten, a new entry records the change; a CRM prospect's dated
-  `## Interactions`; `library/wiki.md`, the library's synthesis layer.
+  carry the history and the reasons; a `log/` entry is never rewritten, a new
+  entry records the change.
 - **The newest correction replaces the old text.** When the operator corrects
   something, rewrite it where the old version stands; the old version does not
   stay beside the new one.
@@ -76,9 +79,9 @@ is true now. The same holds for every folder listed under `vault.history`.
   and never present an agent's paraphrase as their words. Don't write portraits of
   a person (who they are, how they work, what holds them back); keep their own
   words and the artifacts they approved.
-- **No summary beside its source.** When the source is in the vault, an agent's
-  summary of it does not sit next to it. Raw material that no current work uses
-  goes to `log/`.
+- **No summary beside its source.** In a working file, an agent's summary of a
+  source that is in the vault does not sit next to it. Raw material in a working
+  file that no current work uses goes to `log/`.
 - **Writing a rule.** Files agents read as instructions state the rule generally,
   as a plain sentence: no reason, no ticket numbers, counterparties, tallies,
   attribution or dates. Who said it, when, and why goes into the log entry.
