@@ -62,7 +62,7 @@ is true now. The same holds for every folder listed under `vault.history`.
 - **An artifact carries exactly what was asked for.** A finding outside that scope
   goes to the parked list, never into the file as a section, heading, or aside.
 - **Working files** are everything outside `log/`, the `vault.history` folders,
-  `initiatives/archive/`, `library/`, report series (`operations/<topic>-reports/`),
+  any `archive/` folder, `library/`, report series (`operations/<topic>-reports/`),
   the output-only `dream/`, and published pieces (content with a published
   status). The next four rules govern working files. Inside them, a CRM
   prospect's dated `## Interactions` stays, and an assessment that is the subject
