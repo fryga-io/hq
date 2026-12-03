@@ -32,6 +32,8 @@ what makes rules go stale.
   (read from the vault's `hq.config.yml`), never hardcoded.
 - **The vault skeleton** `/hq-init` scaffolds → `skeleton/` (content-free).
 - **Session-start injection / self-scoping** → `hooks/`.
+- **A change to how vault files are written** → also a migration task for existing
+  vaults in `docs/migrations/<version>-<slug>.md`, run once from a vault session.
 
 ## Repo layout
 
