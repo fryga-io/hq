@@ -77,7 +77,7 @@ initiative's `status`, a CRM `pipeline` stage, a content `status`, a log `type`,
 and so on). A
 mature vault often runs a motion with stages the defaults don't name — a CRM that
 scores leads before contacting them, a content pipeline that schedules posts ahead
-of publish, a log that records retros. Rather than forcing every vault into the
+of publish, a log that files interviews. Rather than forcing every vault into the
 default vocabulary, three of these enums are **config-extensible**: a vault
 declares its extra values in `hq.config.yml`, and validate-vault accepts the union
 of the OS defaults and the declared extras.
@@ -87,7 +87,7 @@ vault:
   enums:
     pipeline: [scored, nurturing]                 # extra CRM pipeline stages
     content_status: [scheduled, planned, active]  # extra distillery content statuses
-    log_type: [retro]                             # extra log types
+    log_type: [interview]                         # extra log types
 ```
 
 The mechanism is **additive and per-enum**: the effective allowed set is
@@ -560,7 +560,8 @@ type: meeting                  # meeting | source
 ```
 
 Filename `YYYY-MM-DD-slug.md`. The body is the raw material, verbatim and whole:
-a transcript under `## Raw Transcript`, any other material under `## Raw Content`.
+a transcript under `## Raw Transcript`, any other material under `## Raw Content`;
+a binary source (a signed PDF) is stored as a sibling file the body references.
 Nothing else: no summary, action items, decisions, or agent prose.
 
 ### Weekly output file

@@ -45,8 +45,9 @@ claim.
 
 `log/` holds raw material, verbatim: transcripts, meeting notes someone wrote,
 pasted threads and documents, and raw material moved out of working files. It
-holds no decisions and no agent prose, and it never says what is true now. The
-same holds for every folder listed under `vault.history`.
+holds no decisions and no agent prose, and it never says what is true now. A
+folder listed under `vault.history` is history: it never says what is true now,
+and nothing links into it.
 
 - Neither `log/` nor `log/index.md` is read at startup. The log is read when a
   task needs what someone actually said or wrote.

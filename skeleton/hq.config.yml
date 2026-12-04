@@ -22,7 +22,7 @@ vault:
   # enums:               # optional: EXTEND (never replace) the OS-default enum sets.
   #   pipeline: []       #   extra CRM pipeline stages (e.g. [scored, nurturing])
   #   content_status: [] #   extra distillery content statuses (e.g. [scheduled, planned])
-  #   log_type: []       #   extra log types (e.g. [retro])
+  #   log_type: []       #   extra log types (e.g. [interview])
                          # validate-vault accepts OS_defaults ∪ your list per enum.
 
   # crm:                 # optional: extra tags that mark a CRM file's type, so a

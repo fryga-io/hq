@@ -138,7 +138,9 @@ frontmatter field**, not from its folder — `competitive/`, `sales/`, and most
     file stored alongside it (`library/<slug>.pdf` / `.epub` / `.mobi` / …) that the
     body references. Flag only an item that has neither.
   - **Log:** the entry carries its raw material under `## Raw Transcript` or
-    `## Raw Content`. Flag an entry that has neither.
+    `## Raw Content`, or, for a binary source, a sibling file stored alongside it
+    (`log/<slug>.pdf` / …) that the body references. Flag an entry that has
+    neither.
   - **Knowledge / Person / Company:** no required body sections; bodies are
     free-form.
   - **CRM Company / CRM Contact / Channel / Content / Report / Plan:** no required

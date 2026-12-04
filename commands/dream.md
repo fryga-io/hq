@@ -17,7 +17,7 @@ leaves the satellites that restate it lagging behind. So the dominant failure is
 **intra-knowledge drift** — a satellite file still says "three pillars" while the
 canon now says "three bets". The cycle's main job is to reconcile that drift on
 the dream branch and ask the operator to approve or revert each change. The log
-is history, not a source of knowledge: the cycle never uses what it says. Runs on demand;
+is raw material, not a source of knowledge: the cycle never uses what it says. Runs on demand;
 never unattended (v1).
 
 ## Step 0: Resolve the vault root and load config

@@ -15,37 +15,46 @@ that has not had 0.4.0, run 0.4.0 first.
 
 ### What changes
 
-1. **Entries with no raw material are deleted.** A `decision`, `review` or
-   `observation` entry, or any entry that is only agent prose, goes. Git keeps it.
-2. **Entries with raw material keep only the material.** A `## Raw Transcript` or
-   `## Raw Content` section, or verbatim text someone else wrote, stays whole; the
-   summary, action items, takeaways and other agent prose around it go. The
-   material lands under `## Raw Transcript` (a conversation) or `## Raw Content`
-   (anything else).
-3. **Types.** `type: meeting` for a conversation, `type: source` for anything
-   else.
-4. **The index.** `log/index.md` has two sections, *Meetings* and *Sources*, one
-   line per remaining entry: date, who or what, what the material is.
-5. **Links.** A link in a remaining entry to a deleted entry becomes plain text.
-6. **The vault's own instructions.** In `CLAUDE.md`, `.claude/` command and skill
-   prompts, and `operations/` runbooks, a step that writes a decision, review or
-   observation entry into `log/` is rewritten to put the reason in the commit
-   message. A step that files raw material stays.
+Decided by content, not by type:
 
-Nothing outside `log/` and those instructions changes.
+1. **An entry with no raw material is deleted**, whatever its type. Git keeps it.
+2. **An entry with raw material keeps only the material**, whatever its type. A
+   `## Raw Transcript` or `## Raw Content` section, a sibling source file, or
+   verbatim text someone else wrote (an operator's quoted words included) stays
+   whole; the summary, takeaways and other agent prose around it go. The material
+   lands under `## Raw Transcript` (a conversation) or `## Raw Content` (anything
+   else).
+3. **Open action items** cut from an entry become to-dos in their initiative; one
+   with no initiative goes on the hand-back list.
+4. **Types.** `type: meeting` for a conversation, `type: source` for anything
+   else.
+5. **The index.** `log/index.md` has two sections, *Meetings* and *Sources*, one
+   line per remaining entry: date, who or what, what the material is.
+6. **Links.** Anywhere in the vault, a link to a deleted entry becomes plain text.
+7. **The vault's own instructions.** Any file that tells an agent to write into
+   `log/` (`CLAUDE.md`, `.claude/` prompts, runbooks, channel files, initiatives)
+   is rewritten: a step that writes a decision, review or observation entry puts
+   the reason in the commit message instead; a step that files raw material stays,
+   without any summary or action items on top.
+
+Nothing else changes: no other edit outside `log/` than the to-dos, the dead links
+and the instructions above.
 
 ### Steps
 
 1. **Branch.** Work in a git worktree on its own branch.
 2. **Apply.** Agents on disjoint sets of entries, each in its own worktree off the
-   branch, merged back into it. Each agent adds no prose.
+   branch, merged back into it. Each agent adds no prose. After the merge, one
+   agent rebuilds `log/index.md`, fixes the dead links, moves the action items and
+   rewrites the instructions.
 3. **Verify.** One agent with a fresh context gets this section, the branch diff,
    and read access to the checkout and its git history. It reports with file and
-   line: raw material removed or altered, agent prose left in an entry, a broken
-   link, an instruction that still writes a decision entry. The violations are
+   line: raw material removed or altered, agent prose left in an entry, an open
+   action item lost, a broken link, an instruction that still writes a decision
+   entry or prose into `log/`. The violations are
    fixed on the branch. One round.
 4. **Hand back.** One message: entries deleted, entries kept, instructions
-   changed. The commit message records the upgrade. The operator reviews the
+   changed, action items with no initiative. The commit message records the upgrade. The operator reviews the
    branch and merges.
 
 ## 0.4.0: current state only
