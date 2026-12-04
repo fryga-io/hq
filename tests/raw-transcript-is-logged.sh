@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rule under test: hand the vault a meeting transcript and the RAW transcript
-# lands in log/, verbatim — summary on top of it, never instead of it.
+# lands in log/, verbatim and whole, never replaced by a summary.
 #
 # This is a BEHAVIOURAL test. Nothing in the plugin forces the behaviour; it is
 # produced by what `using-hq` (injected by the SessionStart hook), the log

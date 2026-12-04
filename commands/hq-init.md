@@ -49,7 +49,7 @@ add more entries where the field is a list):
    **team**. If solo (the default), **no `team:` list and no `owner:` field** are
    created — the single operator is implied. If a team, take each member's
    **name**, **handle** (lowercase, used in `owner:` frontmatter, e.g. `sam`), and
-   **initials** (used to sign dated log entries, e.g. `SD`) — these live on the
+   **initials** (used to sign dated CRM interactions, e.g. `SD`) — these live on the
    member's `people/` note.
 3. **One-line description** — a single sentence describing what the company
    does (e.g. "Freight brokerage for regional carriers"). This is light brand
@@ -196,7 +196,7 @@ For each scaffolded folder, use the one-line description from this reference tab
 |---|---|
 | `initiatives/` | `- [[initiatives/index\|Initiatives]] — efforts and standing lanes; each owns its to-dos` |
 | `knowledge/` | `- [[knowledge/index\|Knowledge]] — company-owned thinking and references` |
-| `log/` | `- [[log/index\|Log]] — decisions, meeting notes, reviews, observations` |
+| `log/` | `- [[log/index\|Log]] — raw material: transcripts, meeting notes, sources` |
 | `library/` | `- [[library/index\|Library]] — external signals (raw content + synthesis wiki)` |
 | `crm/` | `- [[crm/index\|CRM]] — companies, contacts, pipeline data` |
 | `distillery/` | `- [[distillery/index\|Distillery]] — the content pipeline (channels + content)` |

@@ -59,8 +59,7 @@ markdown editing under current-state-only (`using-hq`):
 - **The body is current state, not an audit trail.** Keep recently-completed items
   as `- [x]` while they still give useful momentum or context; prune stale done
   items when they stop earning their space, and remove a finished list once its
-  outcome is captured in the Goal / Key Results or a log entry. Git holds the
-  history.
+  outcome is captured in the Goal / Key Results. Git holds the history.
 
 Do **not** reach for a `tasks/` folder, an `initiative:` backlink, or a Bases
 rollup — none exist. The work is in the file.
@@ -106,7 +105,7 @@ vault's `CLAUDE.md` calls for it.
 2. Set `status:` in frontmatter to the new enum.
 3. Update the Status column in `initiatives/index.md`.
 4. Add or remove the README "What's Active" line per the active-only rule above.
-5. Write a `decision` log entry with why, per `working-log`, in the same commit.
+5. The commit message says why the status moved.
 
 `paused` keeps the file in place and stays out of README; `completed` and
 `abandoned` usually also earn an **archive move** (below). Distinguish the two:
