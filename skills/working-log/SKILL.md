@@ -19,7 +19,8 @@ decisions and no agent prose, and it never says what is true now (**per using-hq
 
 The body is the material itself, verbatim and whole. Nothing is summarized,
 condensed, or cleaned up, and nothing of the agent's is added: no summary, no
-"key takeaways", no action items, no reading of what it means.
+"key takeaways", no action items, no reading of what it means. Quotes an agent
+picks out of a conversation are not raw material; the whole conversation is.
 
 ## File it first
 

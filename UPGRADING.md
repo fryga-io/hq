@@ -17,13 +17,16 @@ that has not had 0.4.0, run 0.4.0 first.
 
 Decided by content, not by type:
 
+Raw material is a whole thing someone handed over: a transcript, meeting notes
+someone wrote, an email thread, a chat export, a document, a sibling source file.
+Quotes an agent picked into an entry are not raw material, the operator's own
+words included.
+
 1. **An entry with no raw material is deleted**, whatever its type. Git keeps it.
-2. **An entry with raw material keeps only the material**, whatever its type. A
-   `## Raw Transcript` or `## Raw Content` section, a sibling source file, or
-   verbatim text someone else wrote (an operator's quoted words included) stays
-   whole; the summary, takeaways, action items and other agent prose around it go.
-   The material lands under `## Raw Transcript` (a conversation) or
-   `## Raw Content` (anything else).
+2. **An entry with raw material keeps only the material**, whatever its type,
+   whole and unchanged; the summary, quotes, takeaways, action items and other
+   agent prose around it go. The material lands under `## Raw Transcript` (a
+   conversation) or `## Raw Content` (anything else).
 3. **Types.** `type: meeting` for a conversation, `type: source` for anything
    else.
 4. **The index.** `log/index.md` has two sections, *Meetings* and *Sources*, one
