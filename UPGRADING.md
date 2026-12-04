@@ -48,8 +48,8 @@ above.
 3. **Verify.** One agent with a fresh context gets this section, the branch diff,
    and read access to the checkout and its git history. It reports with file and
    line: raw material removed or altered, agent prose left in an entry, an edit
-   outside `log/` beyond links and instructions, a broken link, an instruction that still writes a decision
-   entry or prose into `log/`. The violations are
+   outside `log/` beyond links and instructions, a broken link, an instruction
+   that still writes a decision entry or prose into `log/`. The violations are
    fixed on the branch. One round.
 4. **Hand back.** One message: entries deleted, entries kept, instructions
    changed. The commit message records the upgrade. The operator reviews the
