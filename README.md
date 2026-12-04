@@ -2,7 +2,7 @@
 
 An open-source Claude Code plugin that turns a plain markdown vault into an
 **AI-operated company hub** — initiatives (each owning its to-dos and docs), knowledge,
-a decision log, a library of external signals, a CRM, a content pipeline, and more,
+a log of raw material, a library of external signals, a CRM, a content pipeline, and more,
 all maintained
 by agent commands. The markdown files are the source of truth; Obsidian and the
 agent are two interfaces over them. Your content stays private; only the
