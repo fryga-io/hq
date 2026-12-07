@@ -41,18 +41,22 @@ touches, then the files themselves. Cite a file only after opening it in this
 session; an index line is a pointer, not a source. What no opened file says, don't
 claim.
 
-## `log/` is history, not state
+## `log/` is raw material, not state
 
-`log/` records what was decided, why, and what was rejected; it never says what
-is true now. The same holds for every folder listed under `vault.history`.
+`log/` holds raw material, verbatim: transcripts, meeting notes someone wrote,
+pasted threads and documents, and raw material moved out of working files. It
+holds no decisions and no agent prose, and it never says what is true now. A
+folder listed under `vault.history` is history: it never says what is true now,
+and nothing links into it.
 
-- Neither `log/` nor `log/index.md` is read at startup. The log is read only when
-  looking for why something is so. Answer as dated history, then state the current
-  rule from its working file.
+- Neither `log/` nor `log/index.md` is read at startup. The log is read when a
+  task needs what someone actually said or wrote.
 - No working file links into it; the README map's link to `log/index` is the one
   exception.
 - A transcript or other raw material handed over goes into `log/` at once, before
   you answer anything about it → `working-log`.
+- Why something is so: `git log` on the working file. The reason for a change
+  goes in its commit message.
 
 ## Editing
 
@@ -70,10 +74,9 @@ is true now. The same holds for every folder listed under `vault.history`.
   current state, its reasoning included.
 - **Current state only.** A working file says what is true now: no why, no who
   decided or when, no earlier versions, no "was X, now Y", no "Update" /
-  "Changelog" / dated sections. Rewrite the body to the new truth. Git and `log/`
-  carry the history and the reasons; a `log/` entry is never rewritten, a new
-  entry records the change (turning a dead link in it into plain text is not a
-  rewrite).
+  "Changelog" / dated sections. Rewrite the body to the new truth. Git carries
+  the history, commit messages the reasons. A `log/` entry is never rewritten
+  (turning a dead link in it into plain text is not a rewrite).
 - **The newest correction replaces the old text.** When the operator corrects
   something, rewrite it where the old version stands; the old version does not
   stay beside the new one.
@@ -87,7 +90,7 @@ is true now. The same holds for every folder listed under `vault.history`.
   file that no current work uses goes to `log/`.
 - **Writing a rule.** Files agents read as instructions state the rule generally,
   as a plain sentence: no reason, no ticket numbers, counterparties, tallies,
-  attribution or dates. Who said it, when, and why goes into the log entry.
+  attribution or dates. Who said it, when, and why goes into the commit message.
 - Every file the agent names, vault notes and exports alike, is
   lowercase-kebab-case with dates as `YYYY-MM-DD`.
 - Read your diff before saying done.
@@ -101,9 +104,9 @@ At a checkpoint:
 1. Write the final state only, into the file that holds each fact, without
    asking. When a canon file holds the fact, that is the canon. The
    back-and-forth inside the session is never written down.
-2. A decision goes first into the file agents work from for that task (a command
-   or skill prompt, `knowledge/`, `operations/`, an initiative); the log entry
-   recording why follows in the same commit → `working-log`.
+2. A decision goes into the file agents work from for that task (a command or
+   skill prompt, `knowledge/`, `operations/`, an initiative). The commit message
+   says what changed and why, with the operator's words when they gave them.
 3. New files get frontmatter copied from the spec's per-type block and a line in
    their `index.md`; an active initiative is listed in README *What's Active*.
 4. One commit. `/validate-vault` runs only when the operator asks for it.
@@ -124,7 +127,7 @@ One per module, loaded when you work that module:
 
 - `working-initiatives` — to-dos, docs shelf, status moves, archive, split.
 - `working-knowledge` — promote to canon, merge/split notes.
-- `working-log` — record a decision, meeting, or transcript; answer "why" from the log.
+- `working-log` — file a transcript or other raw material into `log/`.
 - `working-people` — add/update a person; node vs CRM contact.
 - `working-companies` — add a company node; wire project backlinks.
 - `working-library` — research, cite, remove, restructure items.

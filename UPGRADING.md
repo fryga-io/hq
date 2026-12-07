@@ -4,6 +4,60 @@ A release that changes how vault files are written has a section here: a task
 for an agent, run once from a session opened in the vault. Releases not listed
 need nothing beyond updating the plugin.
 
+## 0.5.0: the log holds raw material only
+
+hq 0.5.0 drops decision entries. `log/` holds raw material, verbatim; a decision
+lives in the working file, its reason in the commit message (`using-hq` → *`log/`
+is raw material, not state*; `working-log`). Run once from a session opened in the
+vault: *"Run the hq 0.5.0 upgrade from `UPGRADING.md` in the hq repo."* It asks the
+operator nothing; the operator reviews the branch before merging it. On a vault
+that has not had 0.4.0, run 0.4.0 first.
+
+### What changes
+
+Decided by content, not by type:
+
+Raw material is a whole thing someone handed over: a transcript, meeting notes
+someone wrote, an email thread, a chat export, a document, a sibling source file.
+Quotes an agent picked into an entry are not raw material, the operator's own
+words included.
+
+1. **An entry with no raw material is deleted**, whatever its type. Git keeps it.
+2. **An entry with raw material keeps only the material**, whatever its type,
+   whole and unchanged; the summary, quotes, takeaways, action items and other
+   agent prose around it go. The material lands under `## Raw Transcript` (a
+   conversation) or `## Raw Content` (anything else).
+3. **Types.** `type: meeting` for a conversation, `type: source` for anything
+   else.
+4. **The index.** `log/index.md` has two sections, *Meetings* and *Sources*, one
+   line per remaining entry: date, who or what, what the material is.
+5. **Links.** Anywhere in the vault, a link to a deleted entry becomes plain text.
+6. **The vault's own instructions.** Any file that tells an agent to write into
+   `log/` (`CLAUDE.md`, `.claude/` prompts, runbooks, channel files, initiatives)
+   is rewritten: a step that writes a decision, review or observation entry puts
+   the reason in the commit message instead; a step that files raw material stays,
+   without any summary or action items on top.
+
+Nothing else changes: outside `log/`, only the dead links and the instructions
+above.
+
+### Steps
+
+1. **Branch.** Work in a git worktree on its own branch.
+2. **Apply.** Agents on disjoint sets of entries, each in its own worktree off the
+   branch, merged back into it. Each agent adds no prose. After the merge, one
+   agent rebuilds `log/index.md`, fixes the dead links and rewrites the
+   instructions.
+3. **Verify.** One agent with a fresh context gets this section, the branch diff,
+   and read access to the checkout and its git history. It reports with file and
+   line: raw material removed or altered, agent prose left in an entry, an edit
+   outside `log/` beyond links and instructions, a broken link, an instruction
+   that still writes a decision entry or prose into `log/`. The violations are
+   fixed on the branch. One round.
+4. **Hand back.** One message: entries deleted, entries kept, instructions
+   changed. The commit message records the upgrade. The operator reviews the
+   branch and merges.
+
 ## 0.4.0: current state only
 
 hq 0.4.0 replaces "current state with rationale" with **current state only**
@@ -106,8 +160,8 @@ Raw material that no current work uses moves to `log/` as a dated entry (per
    - a hand-back with anything beyond its three parts.
 
    The violations are fixed on the branch. One round.
-6. **Record.** The migration branch carries a `decision` log entry recording the
-   migration (per `working-log`). The operator merges it.
+6. **Record.** The commit message records what the migration did. The operator
+   merges it.
 7. **Hand back.** One message with exactly three parts: what changed, how each
    case was settled by the rules above, and the contradictions git could not
    settle. The operator reviews the branch and merges.

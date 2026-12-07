@@ -1,6 +1,6 @@
 ---
 name: working-operations
-description: "Use when working in an hq vault's operations module - filing the report a monitoring run produced, executing a runbook or process checklist, deciding whether a new artifact is a report series or a one-off audit, or adding/restructuring a runbook, checklist, or live-asset snapshot. Use whenever you touch operations/ to do or record operational work rather than to record thinking (knowledge/) or a decision (log/)."
+description: "Use when working in an hq vault's operations module - filing the report a monitoring run produced, executing a runbook or process checklist, deciding whether a new artifact is a report series or a one-off audit, or adding/restructuring a runbook, checklist, or live-asset snapshot. Use whenever you touch operations/ to do or record operational work rather than to record thinking (knowledge/)."
 ---
 
 # Working operations
@@ -78,10 +78,9 @@ The **procedure lives in the file (or in the command it names), not in this skil
 - A **checklist** is a literal checkbox list with a stated cadence ("run by the 5th
   of the following month"). Work the boxes in order; the file is self-describing.
 
-When a run surfaces an observation or escalation, that is a `log/` entry, not an
-edit to the runbook (per `using-hq`: log is history, working files are current
-state). When it surfaces a decision that changes the operation, edit the runbook
-first and record why in a `log/` entry (per `working-log`).
+What a run finds goes into its report, not the runbook. When a run leads to a
+decision that changes the operation, edit the runbook; the commit message says
+why (per `using-hq`).
 
 ## Common mistakes
 
@@ -92,7 +91,7 @@ first and record why in a `log/` entry (per `working-log`).
 | Omitting the `runbook:` wikilink from a report's frontmatter | The wikilink ties each run back to its runbook; missing it dangles the link (Test 3). |
 | Hand-writing or rewriting a report body | The body is tool-produced; only an appended dated/initialed interpretation is yours. |
 | Reconstructing a runbook's steps it delegated to a command | The runbook deliberately did not duplicate them; run the command it names. |
-| Editing a runbook to record what a run found | A run's findings/escalations are a `log/` entry; edit the runbook only when the operation itself changes. |
+| Editing a runbook to record what a run found | A run's findings go into its report; edit the runbook only when the operation itself changes. |
 
 ## Related
 

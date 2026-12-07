@@ -73,9 +73,8 @@ So, on any real touch:
    ```
 
 3. **Sign with the operator's initials.** A prospect file is shared and
-   multi-operator, so an interaction is attributable like a log entry — use the
-   acting person's initials — from their `people/` note (spec → *Signing dated
-   entries*). This is the one place a non-log vault file gets signed.
+   multi-operator, so an interaction is attributable — use the acting person's
+   initials from their `people/` note (spec → *Signing dated entries*).
 4. Move the `pipeline` value to match the event (see the funnel rule above).
 
 ## Find contacts where the vault keeps them — check before you assume
@@ -134,7 +133,7 @@ So when you advance a company:
 |---|---|
 | Stepping a "good call" to `connected` because the file was at `contacts-identified` | Stage = furthest point reached. A call implies connect+message+meeting; set `meeting`/`opportunity`, not `current + 1`. |
 | Rewriting the body and dropping the touch history | CRM is the exception to the rewrite-don't-stack rule — `## Interactions` is an append-only dated log; that history is the asset. |
-| Leaving the interaction note unsigned | Prospect files are multi-operator; sign with the acting person's initials, like a log entry. |
+| Leaving the interaction note unsigned | Prospect files are multi-operator; sign with the acting person's initials. |
 | Assuming where contacts live (or creating a second home for one) | A vault either embeds contacts as bullets or uses `<person>-crm.md` files — check the convention; keep one home per contact. |
 | Reading the index "Pipeline Summary" prose as current state | Those counts/dates are a hand-written, usually-stale snapshot. The `.base` is the live truth. |
 | Recomputing the index `.base` by hand | The Base recomputes itself from frontmatter — only the surrounding prose needs a human. |

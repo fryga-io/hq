@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rule under test: hand the vault a meeting transcript and the RAW transcript
-# lands in log/, verbatim — summary on top of it, never instead of it.
+# lands in log/, verbatim and whole, never replaced by a summary.
 #
 # This is a BEHAVIOURAL test. Nothing in the plugin forces the behaviour; it is
 # produced by what `using-hq` (injected by the SessionStart hook), the log
@@ -23,7 +23,8 @@
 #   transcript in the trigger list       full recipe         7/10  <- shipped
 #   transcript in the trigger list       pointer to skill    5/10
 #
-# None reached 10/10. Across all four, "transcript verbatim in log/" was 36/36 —
+# Measured on the 0.4 working-log description; 0.5.0 rewrote it, so the table
+# needs a re-run. None reached 10/10. Across all four, "transcript verbatim in log/" was 36/36 —
 # the outcome held everywhere the skill call did not. Before the rule existed,
 # the asks-for-summary case stored nothing 0/2: the agent answered in chat, called
 # no tools, and offered to file the entry later.
@@ -95,6 +96,12 @@ sys.exit(1)
     total=$((total + 1))
     printf '%s' "$logged" | grep -qF -- "$line" && found=$((found + 1))
   done <<< "$TRANSCRIPT"
+
+  # 0.5.0: nothing beyond the raw material. Any heading other than the raw ones
+  # (a Summary, Action items) is agent prose in the log and fails the run.
+  if printf '%s\n' "$logged" | grep -E '^## ' | grep -qvE '^## Raw (Transcript|Content)'; then
+    found=0
+  fi
 
   rm -rf "$vault"
   printf '%d/%d %d' "$found" "$total" "$skill"

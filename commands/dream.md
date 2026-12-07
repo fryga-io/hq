@@ -17,7 +17,7 @@ leaves the satellites that restate it lagging behind. So the dominant failure is
 **intra-knowledge drift** — a satellite file still says "three pillars" while the
 canon now says "three bets". The cycle's main job is to reconcile that drift on
 the dream branch and ask the operator to approve or revert each change. The log
-is history, not a source of knowledge: the cycle never uses what it says. Runs on demand;
+is raw material, not a source of knowledge: the cycle never uses what it says. Runs on demand;
 never unattended (v1).
 
 ## Step 0: Resolve the vault root and load config
@@ -86,7 +86,7 @@ them straight.
 
 Two hard rules across all phases:
 
-- **Canon is the source of truth *by declaration*** — the discovered canon set (config `vault.canon` plus each file's self-declared canon). Determinate fixes reconcile satellite → canon. **`log/` is history and never decides what is true now:** a log entry, or a date in one, never outranks a working file. **Do NOT use git commit recency to decide which file is authoritative.** Recency measures when text churned, not when a claim was decided — a satellite touched yesterday for a typo is not "fresher truth," and a canon claim untouched for a month is not stale. When the canon's declared authority does not settle which side is right, ask one question.
+- **Canon is the source of truth *by declaration*** — the discovered canon set (config `vault.canon` plus each file's self-declared canon). Determinate fixes reconcile satellite → canon. **`log/` is raw material and never decides what is true now:** a log entry, or a date in one, never outranks a working file. **Do NOT use git commit recency to decide which file is authoritative.** Recency measures when text churned, not when a claim was decided — a satellite touched yesterday for a typo is not "fresher truth," and a canon claim untouched for a month is not stale. When the canon's declared authority does not settle which side is right, ask one question.
 - **Never write dated appendices.** No `## Update`, `## Changelog`, `as of <date>` sections. Weave new truth into current-state prose; git is the history. Fold any *existing* dated appendix you encounter into current-state prose (lint).
 
 ## Phase 1 — lint (deterministic, auto-fix)
@@ -176,7 +176,7 @@ filesystem (grep) for anything the diff touches.
 - Asking a question `dream/verdicts.md` already answers → wrong.
 - Using git commit recency to decide which file is authoritative → wrong. Recency is churn, not authority. Canon is authority by declaration; unclear cases get one question.
 - Assuming canon from a filename → wrong. Discover it from `vault.canon` plus self-declaration.
-- Taking content from `log/` → wrong. The log is history; the cycle never uses what it says.
+- Taking content from `log/` → wrong. The log is raw material; the cycle never uses what it says.
 - Writing a link from a working file into `log/` → wrong. Nothing links into history.
 - Writing a `## Update`/changelog/"as of" section → wrong. Weave into current-state prose.
 - Reading a prior `dream/` report as input → wrong. Self-consumption guard.

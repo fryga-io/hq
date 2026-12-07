@@ -105,7 +105,7 @@ frontmatter field**, not from its folder — `competitive/`, `sales/`, and most
   set is the OS default below **∪** the matching `vault.enums.<name>` list (if
   present); flag a value only if it is in neither. The rest are fixed.
   - Initiative `status` ∈ `active | paused | completed | abandoned` (fixed).
-  - Log `type` ∈ `decision | meeting | review | observation` **∪
+  - Log `type` ∈ `meeting | source` **∪
     `vault.enums.log_type`** (extensible).
   - CRM `pipeline` (Company or Contact) ∈ `researched | contacts-identified |
     connected | messaged | meeting | opportunity | disqualified` **∪
@@ -137,10 +137,12 @@ frontmatter field**, not from its folder — `competitive/`, `sales/`, and most
     verbatim, never a summary) **or**, for a book/binary source, a sibling source
     file stored alongside it (`library/<slug>.pdf` / `.epub` / `.mobi` / …) that the
     body references. Flag only an item that has neither.
-  - **Knowledge / Person / Company / Log:** no required body sections. Knowledge,
-    person, and company bodies are free-form; a log entry's sections fit its `type`
-    — a decision, meeting, review, or observation each shape their own, so no
-    fixed set is required.
+  - **Log:** the entry carries its raw material under `## Raw Transcript` or
+    `## Raw Content`, or, for a binary source, a sibling file stored alongside it
+    (`log/<slug>.pdf` / …) that the body references. Flag an entry that has
+    neither.
+  - **Knowledge / Person / Company:** no required body sections; bodies are
+    free-form.
   - **CRM Company / CRM Contact / Channel / Content / Report / Plan:** no required
     body sections (bodies grow organically or are tool-generated).
   Report any missing required heading as a FAIL, naming the exact file and
@@ -305,8 +307,8 @@ targets, compare the sets. No Obsidian CLI required.
 
 ## Test 8: History stays history
 
-`log/` (and every `vault.history` folder) is history, never current state
-(`docs/vault-design.md` → `log/`). Two checks:
+`log/` (and every `vault.history` folder) is raw material and history, never
+current state (`docs/vault-design.md` → `log/`). Two checks:
 
 - **No path leads in.** Scan every working file (`using-hq` → *Editing*) —
   including the root `CLAUDE.md` and hidden folders such as `.claude/` (command

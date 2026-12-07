@@ -57,8 +57,8 @@ vault:
                           # enums" below.
   # crm: {}               # optional. Extra tags that mark a CRM Company or
                           # Contact. See "CRM motion typing" below.
-  # history: []           # optional. Extra folders that hold history the way
-                          # log/ does (e.g. design specs). Working files never
+  # history: []           # optional. Extra folders that hold history or raw
+                          # material the way log/ does (e.g. design specs). Working files never
                           # link into them; validate-vault Test 8 checks it.
 
 # companies:              # ONLY in a multi-company vault — names your own
@@ -77,7 +77,7 @@ initiative's `status`, a CRM `pipeline` stage, a content `status`, a log `type`,
 and so on). A
 mature vault often runs a motion with stages the defaults don't name — a CRM that
 scores leads before contacting them, a content pipeline that schedules posts ahead
-of publish, a log that records retros. Rather than forcing every vault into the
+of publish, a log that files interviews. Rather than forcing every vault into the
 default vocabulary, three of these enums are **config-extensible**: a vault
 declares its extra values in `hq.config.yml`, and validate-vault accepts the union
 of the OS defaults and the declared extras.
@@ -87,7 +87,7 @@ vault:
   enums:
     pipeline: [scored, nurturing]                 # extra CRM pipeline stages
     content_status: [scheduled, planned, active]  # extra distillery content statuses
-    log_type: [retro]                             # extra log types
+    log_type: [interview]                         # extra log types
 ```
 
 The mechanism is **additive and per-enum**: the effective allowed set is
@@ -99,7 +99,7 @@ extra. The three extensible enums and their OS defaults are:
 |---|---|---|
 | `pipeline` | `researched`, `contacts-identified`, `connected`, `messaged`, `meeting`, `opportunity`, `disqualified` | CRM Company / Contact `pipeline` |
 | `content_status` | `idea`, `draft`, `review`, `ready`, `published` | Content `status` |
-| `log_type` | `decision`, `meeting`, `review`, `observation` | Log `type` |
+| `log_type` | `meeting`, `source` | Log `type` |
 
 The other enums (initiative `status`, CRM `grade`) are **not** extensible — they
 are small, universal lifecycles where a vault-specific value almost always signals
@@ -146,7 +146,8 @@ are always allowed — the schema lists the *required* fields and a few common
 optionals; any additional field is fine and is never flagged.
 
 **Handles** go in frontmatter (`owner: robin`) and name a `people/` note.
-**Initials** — from that person note — sign dated updates in file bodies. Git is
+**Initials** — from that person note — sign dated lines in a CRM prospect's
+`## Interactions`. Git is
 the source of truth for authorship; initials make attribution visible inside
 Obsidian.
 
@@ -182,10 +183,9 @@ role, not a single instance.
    reads it. Lift a relationship into a frontmatter property only when a Bases
    dashboard must query or roll up on it (as a CRM contact does with its `company`
    wikilink). Don't add a property an agent would already get from the prose.
-10. **The log is history, not state.** A decision is written into the working
-    file agents act from; the log records why it was decided and what was
-    rejected. No working file links into `log/`; entries link out to the file
-    where their decision lives.
+10. **The log is raw material, not state.** A decision is written into the
+    working file agents act from, its reason into the commit message. `log/`
+    holds only raw material, verbatim. No working file links into `log/`.
 
 ## Vault structure
 
@@ -212,7 +212,7 @@ role, not a single instance.
     (flat .md files, one per company)
 
   log/
-    index.md                   # decisions, meeting notes, reviews, observations
+    index.md                   # meetings and sources
     (flat .md files, YYYY-MM-DD-slug.md)
     weekly/                    # output-only: /weekly rollup reports
       YYYY-Wnn.md              # one report per ISO week
@@ -345,15 +345,12 @@ node.
 
 ### `log/`
 
-History: point-in-time records of decisions, meetings, reviews and
-observations. One file per entry, `YYYY-MM-DD-slug.md`, frontmatter
-`type: decision | meeting | review | observation`. An entry says why something
-was decided and what was considered and rejected; it never says what is true
-now. Entries are not rewritten when reality changes — the working file is
-rewritten and a new entry records the change and why.
+Raw material, verbatim: transcripts, meeting notes someone wrote, pasted threads
+and documents, raw material moved out of working files. One file per item,
+`YYYY-MM-DD-slug.md`, frontmatter `type: meeting | source`. No decisions, no
+agent prose; it never says what is true now. Entries are never rewritten.
 
-Links run one way: an entry links to the working file where its decision lives,
-and no working file (`using-hq` → *Editing*) links into it (the README map's
+No working file (`using-hq` → *Editing*) links into it (the README map's
 `[[log/index]]` is the one exception). The same holds for any folder listed under `vault.history`.
 
 ### `library/` (optional module)
@@ -403,8 +400,8 @@ week (e.g. `2026-W26.md`). Created on the command's first run; a vault that
 never runs `/weekly` has no `log/weekly/` folder.
 
 This subfolder is **output-only and intentionally not indexed.** Weekly rollups
-are generated summaries of vault content, not authored log entries — they do not
-belong in `log/index.md` alongside decisions and meeting notes. The subfolder
+are generated summaries of vault content, not raw material — they do not
+belong in `log/index.md`. The subfolder
 carries no `index.md` of its own, appears in no other index, and is **excluded
 from `validate-vault`** — the index/orphan check (Test 4) skips `log/weekly/`
 and the README-reachability check (Test 6) does not expect its files to be
@@ -556,41 +553,16 @@ which carries `grade`/`pipeline`; the `crm` tag marks the sales-pipeline file.
 ```yaml
 ---
 tags: [log]
-title: "Decision: paid pilot over free trial"
+title: "Call with Northwind, pilot scope"
 date: 2026-06-05
-type: decision                 # decision | meeting | review | observation
+type: meeting                  # meeting | source
 ---
 ```
 
-A log entry's structure fits its `type`. Filename `YYYY-MM-DD-slug.md`.
-
-A `decision` entry carries these sections, in order:
-
-```markdown
-## Question
-## Chosen
-## Why
-## Considered and rejected
-## Replaces
-## Lives in
-```
-
-*Replaces* may be empty. *Lives in* wikilinks the working file(s) where the rule
-stands, or names a file outside the vault that holds it. For a decision that has
-since changed, it names the superseding entry, or says in one line that the rule
-no longer applies and which commit changed it. Meeting, review and observation entries have no required
-sections.
-
-No entry of any type describes how the system works now: no commands, file
-paths, step numbers, configuration, or "as of" / current-state sections. That
-belongs in the working file, and what one change did belongs in its commit
-message.
-
-**One exception**: an entry written from a transcript carries the **full raw
-transcript verbatim** under a `## Raw Transcript` section at the bottom of the
-body, never summarized or condensed. Summary, action items, and to-dos go above
-it — the transcript is raw material the entry is built on top of, and it is never
-replaced by the prose written from it.
+Filename `YYYY-MM-DD-slug.md`. The body is the raw material, verbatim and whole:
+a transcript under `## Raw Transcript`, any other material under `## Raw Content`;
+a binary source (a signed PDF) is stored as a sibling file the body references.
+Nothing else: no summary, action items, decisions, or agent prose.
 
 ### Weekly output file
 
@@ -778,18 +750,19 @@ item may name its own doer inline (`— @handle`). A solo vault omits the field.
 
 ### Signing dated entries
 
-Inherently-dated records (log entries) include the operator's initials in their
-dated lines: `2026-06-05 (RV): decided X`. The `initials` come from the operator's
-`people/` note. Git is the source of truth for authorship; initials add
-Obsidian-readable attribution. Knowledge and initiative files do not use dated
-entries, and a rule in a working file carries no author or date — those go into
-the log entry (see "Current state only" below).
+Inherently-dated records (a CRM prospect's `## Interactions`, a report's
+interpretation section) include the acting
+person's initials in their dated lines: `2026-06-05 (RV): discovery call`. The
+`initials` come from that person's `people/` note. Git is the source of truth for
+authorship; initials add Obsidian-readable attribution. Knowledge and initiative
+files do not use dated entries, and a rule in a working file carries no author or
+date — those go into the commit message (see "Current state only" below).
 
 ### Current state only (not audit trail)
 
 Working files describe what is true now. The rule, what counts as a working file,
-and its companions are stated once, in `using-hq` → *Editing*. Git diff, log, and blame carry the history; commit
-messages name what changed; a `log/` entry records why a working file changed.
+and its companions are stated once, in `using-hq` → *Editing*. Git diff, log,
+and blame carry the history; commit messages name what changed and why.
 
 ## Library module
 
@@ -948,8 +921,8 @@ indexed in `sales/index.md`.
 
 Recurring operational work and operational reference: monitoring runbooks and the
 reports they produce, recurring process checklists, snapshots of live assets, and
-one-off audits. The *doing*, not the *thinking*. Distinct from `log/` (operations
-and measurements, not human decisions) and from `knowledge/` (these change when
+one-off audits. The *doing*, not the *thinking*. Distinct from `log/` (raw
+material) and from `knowledge/` (these change when
 the *operation* changes, not when our *understanding* does).
 
 Most files use the **Knowledge schema** (`tags: [knowledge]`) — runbooks,
@@ -973,8 +946,7 @@ subfolder's `index.md`.
    works from.
 3. **Knowledge cross-references** go in body text, not frontmatter.
 4. **Nothing links into history.** Working files never wikilink into `log/` or a
-   `vault.history` folder; a log entry links out to the working file its decision
-   lives in.
+   `vault.history` folder.
 5. **An initiative's work lives in its own body.** Its to-dos are plain
    markdown in the initiative file — there is no separate work file to link back,
    and nothing for a dashboard to roll up.
@@ -985,9 +957,7 @@ subfolder's `index.md`.
 
 When a decision is made, a direction changes, or something is learned, rewrite
 the relevant knowledge or initiative file so the body reflects the new truth
-(`using-hq` → *Editing*). Commit messages explain what changed.
-For a decision, the log entry recording why it was made and what was rejected
-follows in the same commit (see `log/`).
+(`using-hq` → *Editing*). The commit message says what changed and why.
 
 ### Validation
 
@@ -1006,7 +976,7 @@ The agent maintains every `index.md` as part of create/update operations:
 
 - `initiatives/index.md` — when initiatives are added or status changes.
 - `knowledge/index.md` — when the scope gains or loses files.
-- `log/index.md` — when log entries are added.
+- `log/index.md` — when raw material is filed.
 - `library/index.md` **and** `library/wiki.md` — when a library item is added or
   removed (both files, kept in sync). Only present if the library module is used.
 - `README.md` "What's Active Right Now" — when an initiative becomes active or
