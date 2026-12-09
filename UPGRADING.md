@@ -37,9 +37,13 @@ words included.
    is rewritten: a step that writes a decision, review or observation entry puts
    the reason in the commit message instead; a step that files raw material stays,
    without any summary or action items on top.
+7. **Descriptions of the log.** Any line in a working file that describes `log/`
+   as decisions, reviews or observations (the README map, an index preamble,
+   `CLAUDE.md`, a config comment or enum example) is rewritten to raw material. A
+   plain-text mention of a deleted entry is removed.
 
-Nothing else changes: outside `log/`, only the dead links and the instructions
-above.
+Nothing else changes: outside `log/`, only the dead links, the instructions and
+the descriptions above.
 
 ### Steps
 
@@ -47,7 +51,7 @@ above.
 2. **Apply.** Agents on disjoint sets of entries, each in its own worktree off the
    branch, merged back into it. Each agent adds no prose. After the merge, one
    agent rebuilds `log/index.md`, fixes the dead links and rewrites the
-   instructions.
+   instructions and descriptions.
 3. **Verify.** One agent with a fresh context gets this section, the branch diff,
    and read access to the checkout and its git history. It reports with file and
    line: raw material removed or altered, agent prose left in an entry, an edit
